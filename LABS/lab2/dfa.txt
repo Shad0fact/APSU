@@ -1,0 +1,8 @@
+states 4
+alphabet ab
+start 0
+final 2
+0 a 1
+1 b 2
+2 a 3
+3 b 2
