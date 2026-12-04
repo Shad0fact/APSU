@@ -1,3 +1,4 @@
+/** @file Детектор слова 10111 для лабораторной работы 1. */
 #ifndef LAB1_DETECTOR_H
 #define LAB1_DETECTOR_H
 
@@ -9,7 +10,12 @@ extern "C" {
 
 enum { DETECTOR_STATES = 5 };
 
-/* state — длина совпавшего префикса (0..4), bit — входной бит (0 или 1). */
+/**
+ * Обрабатывает очередной бит потока.
+ * @param state Длина совпавшего собственного префикса (от 0 до 4).
+ * @param bit Входной бит (0 или 1).
+ * @return Переход с выходом 1, если на этом бите завершилось слово 10111.
+ */
 struct Transition detector_read(int state, int bit);
 
 #ifdef __cplusplus
