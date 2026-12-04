@@ -1,0 +1,1071 @@
+% lectures/bib/references.bib
+%
+% Единая библиография курса. Сведена из четырёх независимых bibliography.bib
+% репозитория articles (Конечные Автоматы, Машина Тьюринга, Регулярные события,
+% Автоматное программирование) с устранением дублей TIS, DH_1976 и
+% Kacaran_MT_Recursion_Function.
+%
+% Исправлено при сведении:
+%   - MT_And_Recursion_Functions: запись состояла из знаков вопроса в полях
+%     author/year/publisher и печаталась в списке литературы как «?»;
+%     заменена на реальный сборник переводов под редакцией Успенского;
+%   - Kuz_5 (Harel, Statecharts): была оформлена как @book с названием журнала
+%     внутри title и пустым publisher; переоформлена в @article;
+%   - Psycho: в journal стояли babel-кавычки <<...>>.
+%
+% Дополнено источниками, отсутствие которых отмечено в REPORT.md §3.5:
+% Хопкрофт—Мотвани—Ульман, Сипсер, Ахо «Дракон», Шалыто, Поликарпова—Шалыто,
+% а также источниками для лекций 4, 6, 8, 9, 10.
+
+% ===========================================================================
+% Теория автоматов и формальных языков
+% ===========================================================================
+
+@book{TIS,
+  author    = {Кудрявцев, В. Б. and Гасанов, Э. Э. and Подколзин, А. С.},
+  title     = {Теория интеллектуальных систем. Книга 4. Теория автоматов},
+  publisher = {Издательские решения},
+  year      = {2018},
+}
+
+@book{Hopcroft,
+  author    = {Хопкрофт, Джон and Мотвани, Раджив and Ульман, Джеффри},
+  title     = {Введение в теорию автоматов, языков и вычислений},
+  edition   = {2},
+  publisher = {Вильямс},
+  address   = {Москва},
+  year      = {2008},
+  isbn      = {978-5-8459-1347-0},
+}
+
+@book{Sipser,
+  author    = {Sipser, Michael},
+  title     = {Introduction to the Theory of Computation},
+  edition   = {3},
+  publisher = {Cengage Learning},
+  year      = {2012},
+  isbn      = {978-1-133-18779-0},
+}
+
+@book{Dragon,
+  author    = {Ахо, Альфред and Лам, Моника and Сети, Рави and Ульман, Джеффри},
+  title     = {Компиляторы: принципы, технологии и инструментарий},
+  edition   = {2},
+  publisher = {Вильямс},
+  address   = {Москва},
+  year      = {2008},
+  isbn      = {978-5-8459-1349-4},
+}
+
+@book{Kuz_3,
+  author    = {Ахо, А. and Ульман, Дж.},
+  title     = {Теория синтаксического анализа, перевода и компиляции. В 2 томах},
+  publisher = {Мир},
+  year      = {1978},
+}
+
+@book{Kuz_11,
+  author    = {Кузнецов, О. П. and Адельсон-Вельский, Г. М.},
+  title     = {Дискретная математика для инженера},
+  publisher = {Энергоатомиздат},
+  year      = {1988},
+}
+
+@book{Kuz_10,
+  author    = {Баранов, С. И.},
+  title     = {Синтез микропрограммных автоматов},
+  publisher = {Энергия},
+  year      = {1979},
+}
+
+@book{Kuz_4,
+  author    = {Срибнер, Л. А.},
+  title     = {Программируемые устройства автоматики},
+  publisher = {Технiка},
+  year      = {1982},
+}
+
+% ===========================================================================
+% Машина Тьюринга, вычислимость, сложность
+% ===========================================================================
+
+@misc{Shen_Postnauka_Article,
+  author = {Шень, Александр},
+  title  = {Машина Тьюринга},
+  url    = {https://postnauka.ru/faq/13137},
+  note   = {ПостНаука},
+}
+
+@book{MT_And_Recursion_Functions,
+  editor    = {Успенский, В. А.},
+  title     = {Машины Тьюринга и рекурсивные функции: сборник переводов},
+  publisher = {Мир},
+  address   = {Москва},
+  year      = {1972},
+}
+
+@book{Turing_Machine_And_Recursion_Function,
+  author    = {Якобс, К.},
+  title     = {Машины Тьюринга и рекурсивные функции},
+  publisher = {Мир},
+  year      = {1972},
+}
+
+@book{Uspensky_MP,
+  author    = {Успенский, В. А.},
+  title     = {Машина Поста},
+  publisher = {Наука},
+  year      = {1979},
+}
+
+@book{Vereshagen_Shen_C_Functions,
+  author    = {Верещагин, Н. К. and Шень, А.},
+  title     = {Вычислимые функции},
+  publisher = {МЦНМО},
+  year      = {2012},
+}
+
+@book{Karmen_Layzerson_Rivest_Algorithm_Analyze,
+  author    = {Кормен, Т. and Лейзерсон, Ч. and Ривест, Р. and Штайн, К.},
+  title     = {Алгоритмы: построение и анализ},
+  publisher = {Вильямс},
+  year      = {2019},
+  isbn      = {978-5-907114-11-1},
+}
+
+@book{Kitaev_Shen_Vyalyi_Quantum_C,
+  author    = {Китаев, А. and Шень, А. and Вялый, М.},
+  title     = {Классические и квантовые вычисления},
+  publisher = {МЦНМО},
+  year      = {1999},
+}
+
+@book{Marchenkov_Recursion_Function,
+  author    = {Марченков, С. С.},
+  title     = {Рекурсивные функции},
+  publisher = {Физматлит},
+  year      = {2007},
+  isbn      = {978-5-9221-0825-6},
+}
+
+@article{Kacaran_MT_Recursion_Function,
+  author    = {Кацаран, Т. К. and Строева, Л. Н.},
+  title     = {Машина Тьюринга и рекурсивные функции},
+  journal   = {Вестник Воронежского государственного университета},
+  publisher = {Издательство Воронежского государственного университета},
+  year      = {2008},
+}
+
+@misc{DH_1976,
+  author = {Diffie, Whitfield and Hellman, Martin},
+  title  = {New Directions in Cryptography},
+  url    = {https://ee.stanford.edu/~hellman/publications/24.pdf},
+  year   = {1976},
+}
+
+@article{RSA_1978,
+  author  = {Rivest, R. L. and Shamir, A. and Adleman, L.},
+  title   = {A Method for Obtaining Digital Signatures and Public-Key Cryptosystems},
+  journal = {Communications of the ACM},
+  volume  = {21},
+  number  = {2},
+  pages   = {120--126},
+  year    = {1978},
+}
+
+@article{Rado_BusyBeaver,
+  author  = {Radó, Tibor},
+  title   = {On Non-Computable Functions},
+  journal = {Bell System Technical Journal},
+  volume  = {41},
+  number  = {3},
+  pages   = {877--884},
+  year    = {1962},
+}
+
+@misc{BBChallenge,
+  author = {The {bbchallenge} Collaboration},
+  title  = {Determination of {BB(5)}},
+  year   = {2024},
+  url    = {https://bbchallenge.org/},
+}
+
+@article{Turing_1936,
+  author  = {Turing, Alan M.},
+  title   = {On Computable Numbers, with an Application to the Entscheidungsproblem},
+  journal = {Proceedings of the London Mathematical Society},
+  volume  = {s2-42},
+  number  = {1},
+  pages   = {230--265},
+  year    = {1937},
+}
+
+@article{Rejewski_1981,
+  author  = {Rejewski, Marian},
+  title   = {How {Polish} Mathematicians Deciphered the {Enigma}},
+  journal = {Annals of the History of Computing},
+  volume  = {3},
+  number  = {3},
+  pages   = {213--234},
+  year    = {1981},
+}
+
+@book{Welchman_HutSix,
+  author    = {Welchman, Gordon},
+  title     = {The Hut Six Story: Breaking the Enigma Codes},
+  publisher = {McGraw-Hill},
+  year      = {1982},
+}
+
+% ===========================================================================
+% Автоматное программирование
+% ===========================================================================
+
+@article{Psycho,
+  author  = {Кузнецов, Б. П.},
+  title   = {Психология автоматного программирования},
+  journal = {BYTE/Россия},
+  year    = {2000},
+}
+
+@misc{Kuz_8,
+  author = {Кузнецов, Б. П.},
+  title  = {Стандартная реализация управляющих программ},
+  year   = {1974},
+}
+
+@book{Kuz_9,
+  author    = {Шалыто, А. А.},
+  title     = {SWITCH-технология. Алгоритмизация и программирование задач логического управления},
+  publisher = {Наука},
+  address   = {Санкт-Петербург},
+  year      = {1998},
+}
+
+@book{Shalyto_Switch,
+  author    = {Шалыто, А. А.},
+  title     = {SWITCH-технология. Алгоритмизация и программирование задач логического управления},
+  publisher = {Наука},
+  address   = {Санкт-Петербург},
+  year      = {1998},
+}
+
+@misc{Kuznetsov_Shalyto_Polemics,
+  author = {Кузнецов, Б. П. and Шалыто, А. А.},
+  title  = {Об автоматном программировании: полемические материалы},
+  url    = {https://is.ifmo.ru/progeny/kuznetsov-shalyto.pdf},
+}
+
+@inproceedings{Shamgunov_State,
+  author    = {Шамгунов, Н. Н. and Шалыто, А. А.},
+  title     = {Язык автоматного программирования с компиляцией в {Microsoft} {CLR}},
+  booktitle = {Microsoft Research Academic Days in St. Petersburg},
+  year      = {2004},
+  url       = {https://is.ifmo.ru/science/MS_Tests_CLR.pdf},
+}
+
+@book{Polikarpova_Shalyto,
+  author    = {Поликарпова, Н. И. and Шалыто, А. А.},
+  title     = {Автоматное программирование},
+  edition   = {2},
+  publisher = {Питер},
+  address   = {Санкт-Петербург},
+  year      = {2011},
+  isbn      = {978-5-459-00580-7},
+}
+
+@book{Kuz_1,
+  author    = {Шнейдерман, Б.},
+  title     = {Психология программирования},
+  publisher = {Радио и связь},
+  year      = {1984},
+}
+
+@book{Kuz_2,
+  author    = {Байцер, Б.},
+  title     = {Архитектура вычислительных комплексов},
+  publisher = {Мир},
+  year      = {1974},
+}
+
+@book{Kuz_6,
+  author    = {Буч, Г.},
+  title     = {Объектно-ориентированный анализ и проектирование с примерами приложений на C++},
+  publisher = {Бином},
+  year      = {1998},
+}
+
+@book{Kuz_7,
+  author    = {Буч, Г. and Рамбо, Д. and Джекобсон, А.},
+  title     = {Язык UML. Руководство пользователя},
+  publisher = {ДМК},
+  year      = {2000},
+}
+
+@book{Kuz_12,
+  author    = {Джамп, Д.},
+  title     = {AutoCAD. Программирование},
+  publisher = {Радио и связь},
+  year      = {1992},
+}
+
+@book{GoF,
+  author    = {Гамма, Э. and Хелм, Р. and Джонсон, Р. and Влиссидес, Дж.},
+  title     = {Приёмы объектно-ориентированного проектирования. Паттерны проектирования},
+  publisher = {Питер},
+  year      = {2001},
+  isbn      = {978-5-459-01703-9},
+}
+
+@book{Samek,
+  author    = {Samek, Miro},
+  title     = {Practical {UML} Statecharts in {C/C++}: Event-Driven Programming for Embedded Systems},
+  edition   = {2},
+  publisher = {Newnes},
+  year      = {2008},
+  isbn      = {978-0-7506-8706-5},
+}
+
+% ===========================================================================
+% Statecharts, UML, промышленные стандарты
+% ===========================================================================
+
+@article{Kuz_5,
+  author  = {Harel, David},
+  title   = {Statecharts: A Visual Formalism for Complex Systems},
+  journal = {Science of Computer Programming},
+  volume  = {8},
+  number  = {3},
+  pages   = {231--274},
+  year    = {1987},
+}
+
+@article{Harel_Statecharts,
+  author  = {Harel, David},
+  title   = {Statecharts: A Visual Formalism for Complex Systems},
+  journal = {Science of Computer Programming},
+  volume  = {8},
+  number  = {3},
+  pages   = {231--274},
+  year    = {1987},
+}
+
+@misc{SCXML,
+  author = {{W3C}},
+  title  = {State Chart {XML} ({SCXML}): State Machine Notation for Control Abstraction},
+  year   = {2015},
+  url    = {https://www.w3.org/TR/scxml/},
+}
+
+@misc{IEC61131,
+  author = {{IEC}},
+  title  = {{IEC} 61131-3: Programmable Controllers --- Part 3: Programming Languages},
+  edition = {3},
+  year   = {2013},
+}
+
+@misc{RFC793,
+  author = {Postel, J.},
+  title  = {Transmission Control Protocol. {RFC} 793},
+  year   = {1981},
+  url    = {https://www.rfc-editor.org/rfc/rfc793},
+}
+
+% ===========================================================================
+% Регулярные выражения
+% ===========================================================================
+
+@misc{RE_Cpp,
+  author = {Мюллер, Оливер},
+  title  = {Реализация механизма обработки регулярных выражений на языке C++},
+  url    = {http://rus-linux.net/nlib.php?name=/MyLDP/algol/cpattern/Regular_Expressions_in_C_ru.html},
+  year   = {1998},
+}
+
+@misc{Cox_RegexpFast,
+  author = {Cox, Russ},
+  title  = {Regular Expression Matching Can Be Simple And Fast},
+  year   = {2007},
+  url    = {https://swtch.com/~rsc/regexp/regexp1.html},
+}
+
+@article{Thompson_1968,
+  author  = {Thompson, Ken},
+  title   = {Programming Techniques: Regular Expression Search Algorithm},
+  journal = {Communications of the ACM},
+  volume  = {11},
+  number  = {6},
+  pages   = {419--422},
+  year    = {1968},
+}
+
+@incollection{Kleene_1951,
+  author    = {Kleene, S. C.},
+  title     = {Representation of Events in Nerve Nets and Finite Automata},
+  booktitle = {Automata Studies},
+  publisher = {Princeton University Press},
+  pages     = {3--41},
+  year      = {1956},
+}
+
+@misc{RFC4180,
+  author = {Shafranovich, Y.},
+  title  = {Common Format and {MIME} Type for Comma-Separated Values ({CSV}) Files. {RFC} 4180},
+  year   = {2005},
+  url    = {https://www.rfc-editor.org/rfc/rfc4180},
+}
+
+@misc{RFC3629,
+  author = {Yergeau, F.},
+  title  = {{UTF-8}, a transformation format of {ISO} 10646. {RFC} 3629},
+  year   = {2003},
+  url    = {https://www.rfc-editor.org/rfc/rfc3629},
+}
+
+@manual{Unicode16,
+  title        = {The Unicode Standard, Version 16.0},
+  organization = {The Unicode Consortium},
+  address      = {Mountain View, CA},
+  year         = {2024},
+  url          = {https://www.unicode.org/versions/Unicode16.0.0/},
+}
+
+% ===========================================================================
+% Верификация и тестирование
+% ===========================================================================
+
+@book{Holzmann_Spin,
+  author    = {Holzmann, Gerard J.},
+  title     = {The {SPIN} Model Checker: Primer and Reference Manual},
+  publisher = {Addison-Wesley},
+  year      = {2003},
+  isbn      = {978-0-321-22862-8},
+}
+
+@book{Clarke_ModelChecking,
+  author    = {Clarke, E. M. and Grumberg, O. and Peled, D. A.},
+  title     = {Model Checking},
+  publisher = {MIT Press},
+  year      = {1999},
+}
+
+@book{Baier_Katoen,
+  author    = {Baier, Christel and Katoen, Joost-Pieter},
+  title     = {Principles of Model Checking},
+  publisher = {MIT Press},
+  year      = {2008},
+  isbn      = {978-0-262-02649-9},
+}
+
+@book{Velder_Verification,
+  author    = {Вельдер, С. Э. and Лукин, М. А. and Шалыто, А. А. and Яминов, Б. Р.},
+  title     = {Верификация автоматных программ},
+  publisher = {Наука},
+  address   = {Санкт-Петербург},
+  year      = {2011},
+}
+
+@article{Chow_WMethod,
+  author  = {Chow, T. S.},
+  title   = {Testing Software Design Modeled by Finite-State Machines},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {SE-4},
+  number  = {3},
+  pages   = {178--187},
+  year    = {1978},
+}
+
+% ===========================================================================
+% Клеточные автоматы
+% ===========================================================================
+
+@book{TheorySelfBuildingSystem,
+  author    = {фон Нейман, Дж.},
+  title     = {Теория самовоспроизводящихся автоматов},
+  publisher = {Мир},
+  year      = {1971},
+}
+
+@book{Coss_And_Zeros,
+  author    = {Гарднер, М.},
+  title     = {Крестики-нолики},
+  publisher = {Мир},
+  year      = {1988},
+}
+
+@article{Cook_Rule110,
+  author  = {Cook, Matthew},
+  title   = {Universality in Elementary Cellular Automata},
+  journal = {Complex Systems},
+  volume  = {15},
+  number  = {1},
+  pages   = {1--40},
+  year    = {2004},
+}
+
+@book{Wolfram_NKS,
+  author    = {Wolfram, Stephen},
+  title     = {A New Kind of Science},
+  publisher = {Wolfram Media},
+  year      = {2002},
+  isbn      = {978-1-57955-008-0},
+}
+
+@inproceedings{Angeline_Pollack_EMA,
+  author    = {Angeline, Peter J. and Pollack, Jordan B.},
+  title     = {Evolutionary Module Acquisition},
+  booktitle = {Proceedings of the Second Annual Conference on Evolutionary Programming},
+  address   = {La Jolla, California},
+  pages     = {154--163},
+  year      = {1993},
+  note      = {Постановка задачи об умном муравье: тропа Санта-Фе, 89 клеток
+               еды, лимит 200 тактов, автомат не более чем из 32 состояний},
+}
+
+@article{Jefferson_Tracker,
+  author  = {Jefferson, David and Collins, Robert and Cooper, Claus and Dyer, Michael
+             and Flowers, Margot and Korf, Richard and Taylor, Charles and Wang, Alan},
+  title   = {Evolution as a Theme in Artificial Life: The Genesys/Tracker System},
+  journal = {Artificial Life II},
+  pages   = {549--578},
+  year    = {1992},
+  note    = {Первая постановка задачи об умном муравье на тропе Санта-Фе},
+}
+
+/* --- лекция 1: парадигмы, история, стандарты языка ------------------------ */
+
+@article{shalyto2008paradigm,
+  author  = {Шалыто, А. А.},
+  title   = {Парадигма автоматного программирования},
+  journal = {Научно-технический вестник СПбГУ ИТМО},
+  volume  = {53},
+  year    = {2008},
+  pages   = {3--23},
+  url     = {https://is.ifmo.ru/works/_paradigma_automata.pdf},
+}
+
+@article{anisimov2008ap1,
+  author  = {Анисимов, А. Е.},
+  title   = {Автоматное программирование. Часть 1},
+  journal = {Потенциал},
+  number  = {3 (39)},
+  year    = {2008},
+  pages   = {27--33},
+  url     = {https://is.ifmo.ru/automata/_autonemi_3.pdf},
+}
+
+@misc{dedinskij_why,
+  author = {Дединский, И. Р.},
+  title  = {Почему мы стали заниматься автоматным программированием?},
+  url    = {https://is.ifmo.ru/automata/_dedinskij.pdf},
+}
+
+@article{Dijkstra_GoTo,
+  author  = {Dijkstra, Edsger W.},
+  title   = {Go To Statement Considered Harmful},
+  journal = {Communications of the ACM},
+  volume  = {11},
+  number  = {3},
+  pages   = {147--148},
+  year    = {1968},
+}
+
+@book{Dahl_Dijkstra_Hoare,
+  author    = {Dahl, Ole-Johan and Dijkstra, Edsger W. and Hoare, C. A. R.},
+  title     = {Structured Programming},
+  publisher = {Academic Press},
+  address   = {London},
+  year      = {1972},
+}
+
+@article{Wirth_Refinement,
+  author  = {Wirth, Niklaus},
+  title   = {Program Development by Stepwise Refinement},
+  journal = {Communications of the ACM},
+  volume  = {14},
+  number  = {4},
+  pages   = {221--227},
+  year    = {1971},
+}
+
+@book{Meyer_OOSC,
+  author    = {Meyer, Bertrand},
+  title     = {Object-Oriented Software Construction},
+  edition   = {2},
+  publisher = {Prentice Hall},
+  year      = {1997},
+}
+
+@article{Kowalski_Logic,
+  author  = {Kowalski, Robert},
+  title   = {Algorithm = Logic + Control},
+  journal = {Communications of the ACM},
+  volume  = {22},
+  number  = {7},
+  pages   = {424--436},
+  year    = {1979},
+}
+
+@inproceedings{Kay_Smalltalk,
+  author    = {Kay, Alan C.},
+  title     = {The Early History of Smalltalk},
+  booktitle = {History of Programming Languages II},
+  publisher = {ACM},
+  pages     = {511--598},
+  year      = {1993},
+}
+
+@inproceedings{Ritchie_C_History,
+  author    = {Ritchie, Dennis M.},
+  title     = {The Development of the C Language},
+  booktitle = {History of Programming Languages II},
+  publisher = {ACM},
+  pages     = {201--208},
+  year      = {1993},
+}
+
+@book{Kernighan_Ritchie,
+  author    = {Kernighan, Brian W. and Ritchie, Dennis M.},
+  title     = {The C Programming Language},
+  edition   = {2},
+  publisher = {Prentice Hall},
+  year      = {1988},
+  isbn      = {0-13-110362-8},
+}
+
+@techreport{ISO_C90,
+  author      = {{ISO/IEC}},
+  title       = {ISO/IEC 9899:1990. Information technology --- Programming languages --- C},
+  institution = {International Organization for Standardization},
+  year        = {1990},
+}
+
+@techreport{ISO_C99,
+  author      = {{ISO/IEC}},
+  title       = {ISO/IEC 9899:1999. Information technology --- Programming languages --- C},
+  institution = {International Organization for Standardization},
+  year        = {1999},
+}
+
+@techreport{ISO_C17,
+  author      = {{ISO/IEC}},
+  title       = {ISO/IEC 9899:2018. Information technology --- Programming languages --- C},
+  institution = {International Organization for Standardization},
+  year        = {2018},
+}
+
+@techreport{ISO_C23,
+  author      = {{ISO/IEC}},
+  title       = {ISO/IEC 9899:2024. Information technology --- Programming languages --- C},
+  institution = {International Organization for Standardization},
+  year        = {2024},
+}
+
+@techreport{WG14_N1256,
+  author      = {{ISO/IEC JTC1/SC22/WG14}},
+  title       = {N1256. Programming languages --- C. Committee draft (ISO/IEC 9899:1999 with TC1, TC2, TC3)},
+  institution = {ISO/IEC JTC1/SC22/WG14},
+  year        = {2007},
+  url         = {https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf},
+}
+
+@techreport{WG14_N1570,
+  author      = {{ISO/IEC JTC1/SC22/WG14}},
+  title       = {N1570. Programming languages --- C. Committee draft (ISO/IEC 9899:2011)},
+  institution = {ISO/IEC JTC1/SC22/WG14},
+  year        = {2011},
+  url         = {https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf},
+}
+
+@techreport{ISO_C11,
+  author      = {{ISO/IEC}},
+  title       = {ISO/IEC 9899:2011. Information technology --- Programming languages --- C},
+  institution = {International Organization for Standardization},
+  year        = {2011},
+}
+
+@article{Markov_Algorithms,
+  author  = {Марков, А. А.},
+  title   = {Теория алгорифмов},
+  journal = {Труды Математического института им. В. А. Стеклова},
+  volume  = {42},
+  pages   = {3--375},
+  year    = {1954},
+}
+
+@book{Uspensky_Semenov,
+  author    = {Успенский, В. А. and Семёнов, А. Л.},
+  title     = {Теория алгоритмов: основные открытия и приложения},
+  publisher = {Наука},
+  address   = {Москва},
+  year      = {1987},
+}
+
+@techreport{von_Neumann_EDVAC,
+  author      = {von Neumann, John},
+  title       = {First Draft of a Report on the EDVAC},
+  institution = {Moore School of Electrical Engineering, University of Pennsylvania},
+  year        = {1945},
+  note        = {Первое описание архитектуры с хранимой в памяти программой},
+}
+
+/* --- лекция 6: регулярные выражения на практике --------------------------- */
+
+@book{Wall_Perl,
+  author    = {Wall, Larry and Christiansen, Tom and Orwant, Jon},
+  title     = {Programming Perl},
+  edition   = {3},
+  publisher = {O'Reilly},
+  year      = {2000},
+  isbn      = {0-596-00027-8},
+}
+
+@techreport{POSIX_Regex,
+  author      = {{IEEE}},
+  title       = {IEEE Std 1003.1-2017. Standard for Information Technology ---
+                 Portable Operating System Interface (POSIX). Chapter 9: Regular Expressions},
+  institution = {IEEE},
+  year        = {2018},
+}
+
+@misc{Cloudflare_Outage_2019,
+  author = {Graham-Cumming, John},
+  title  = {Details of the Cloudflare outage on July 2, 2019},
+  year   = {2019},
+  url    = {https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/},
+  note   = {Разбор сбоя: выражение с вложенной квантификацией в правиле
+            фильтрации дало экспоненциальный откат},
+}
+
+/* --- лекция 8: statecharts и промышленные стандарты ----------------------- */
+
+@article{Harel_Naamad_Semantics,
+  author  = {Harel, David and Naamad, Amnon},
+  title   = {The {STATEMATE} Semantics of Statecharts},
+  journal = {ACM Transactions on Software Engineering and Methodology},
+  volume  = {5},
+  number  = {4},
+  pages   = {293--333},
+  year    = {1996},
+  note    = {Точная семантика шага: что происходит за один такт, как
+             разрешаются одновременные переходы},
+}
+
+@techreport{UML_Spec,
+  author      = {{Object Management Group}},
+  title       = {OMG Unified Modeling Language (OMG UML), Version 2.5.1.
+                 Chapter 14: State Machines},
+  institution = {Object Management Group},
+  year        = {2017},
+  url         = {https://www.omg.org/spec/UML/2.5.1/},
+}
+
+@techreport{IEC60848,
+  author      = {{IEC}},
+  title       = {IEC 60848. GRAFCET specification language for sequential
+                 function charts},
+  institution = {International Electrotechnical Commission},
+  year        = {2013},
+}
+
+@techreport{RFC9293,
+  author      = {Eddy, W.},
+  title       = {RFC 9293. Transmission Control Protocol (TCP)},
+  institution = {IETF},
+  year        = {2022},
+  note        = {Действующая редакция, заменившая RFC 793},
+}
+
+/* --- лекции 2--5: классические первоисточники теории автоматов ------------- */
+
+@article{McCulloch_Pitts,
+  author  = {McCulloch, Warren S. and Pitts, Walter},
+  title   = {A Logical Calculus of the Ideas Immanent in Nervous Activity},
+  journal = {Bulletin of Mathematical Biophysics},
+  volume  = {5},
+  pages   = {115--133},
+  year    = {1943},
+  note    = {Первая модель конечного автомата: сети из пороговых элементов},
+}
+
+@article{Mealy_1955,
+  author  = {Mealy, George H.},
+  title   = {A Method for Synthesizing Sequential Circuits},
+  journal = {Bell System Technical Journal},
+  volume  = {34},
+  number  = {5},
+  pages   = {1045--1079},
+  year    = {1955},
+}
+
+@incollection{Moore_1956,
+  author    = {Moore, Edward F.},
+  title     = {Gedanken-Experiments on Sequential Machines},
+  booktitle = {Automata Studies},
+  editor    = {Shannon, C. E. and McCarthy, J.},
+  publisher = {Princeton University Press},
+  pages     = {129--153},
+  year      = {1956},
+  note      = {Автомат с выходом, зависящим только от состояния; там же ---
+               метод разбиений для минимизации},
+}
+
+@article{Huffman_1954,
+  author  = {Huffman, David A.},
+  title   = {The Synthesis of Sequential Switching Circuits},
+  journal = {Journal of the Franklin Institute},
+  volume  = {257},
+  number  = {3--4},
+  pages   = {161--190, 275--303},
+  year    = {1954},
+}
+
+@article{Shannon_1938,
+  author  = {Shannon, Claude E.},
+  title   = {A Symbolic Analysis of Relay and Switching Circuits},
+  journal = {Transactions of the American Institute of Electrical Engineers},
+  volume  = {57},
+  number  = {12},
+  pages   = {713--723},
+  year    = {1938},
+  note    = {Булева алгебра как язык описания релейных схем},
+}
+
+@article{Quine_1952,
+  author  = {Quine, Willard V.},
+  title   = {The Problem of Simplifying Truth Functions},
+  journal = {The American Mathematical Monthly},
+  volume  = {59},
+  number  = {8},
+  pages   = {521--531},
+  year    = {1952},
+}
+
+@article{McCluskey_1956,
+  author  = {McCluskey, Edward J.},
+  title   = {Minimization of Boolean Functions},
+  journal = {Bell System Technical Journal},
+  volume  = {35},
+  number  = {6},
+  pages   = {1417--1444},
+  year    = {1956},
+}
+
+@article{Karnaugh_1953,
+  author  = {Karnaugh, Maurice},
+  title   = {The Map Method for Synthesis of Combinational Logic Circuits},
+  journal = {Transactions of the American Institute of Electrical Engineers},
+  volume  = {72},
+  number  = {9},
+  pages   = {593--599},
+  year    = {1953},
+}
+
+@article{Rabin_Scott,
+  author  = {Rabin, Michael O. and Scott, Dana},
+  title   = {Finite Automata and Their Decision Problems},
+  journal = {IBM Journal of Research and Development},
+  volume  = {3},
+  number  = {2},
+  pages   = {114--125},
+  year    = {1959},
+  note    = {Недетерминированный автомат и построение подмножеств},
+}
+
+@article{Nerode_1958,
+  author  = {Nerode, Anil},
+  title   = {Linear Automaton Transformations},
+  journal = {Proceedings of the American Mathematical Society},
+  volume  = {9},
+  number  = {4},
+  pages   = {541--544},
+  year    = {1958},
+  note    = {Отношение неразличимости; вместе с работой Майхилла даёт критерий
+             регулярности и минимальный автомат},
+}
+
+@incollection{Hopcroft_Minimization,
+  author    = {Hopcroft, John},
+  title     = {An $n log n$ Algorithm for Minimizing States in a Finite Automaton},
+  booktitle = {Theory of Machines and Computations},
+  publisher = {Academic Press},
+  pages     = {189--196},
+  year      = {1971},
+}
+
+@article{Bar_Hillel_Pumping,
+  author  = {Bar-Hillel, Y. and Perles, M. and Shamir, E.},
+  title   = {On Formal Properties of Simple Phrase Structure Grammars},
+  journal = {Zeitschrift für Phonetik, Sprachwissenschaft und
+             Kommunikationsforschung},
+  volume  = {14},
+  pages   = {143--172},
+  year    = {1961},
+  note    = {Лемма о накачке для регулярных и контекстно-свободных языков},
+}
+
+/* --- лекции 7, 9, 11, 12: недостающие первоисточники ----------------------- */
+
+@misc{Takt_Book,
+  author = {{BasePractice}},
+  title  = {Язык Takt --- описание},
+  year   = {2026},
+  note   = {Документация компилятора `taktc` и симулятора `takt-sim`,
+            репозиторий Takt, каталог `book/`},
+  url    = {https://github.com/Pastor/Takt},
+}
+
+@article{Tukkel_Shalyto,
+  author  = {Туккель, Н. И. and Шалыто, А. А.},
+  title   = {Программирование с явным выделением состояний},
+  journal = {Мир ПК},
+  number  = {8--9},
+  year    = {2001},
+}
+
+@inproceedings{Pnueli_1977,
+  author    = {Pnueli, Amir},
+  title     = {The Temporal Logic of Programs},
+  booktitle = {18th Annual Symposium on Foundations of Computer Science},
+  publisher = {IEEE},
+  pages     = {46--57},
+  year      = {1977},
+  note      = {Темпоральная логика как язык описания свойств программ},
+}
+
+@inproceedings{Vardi_Wolper,
+  author    = {Vardi, Moshe Y. and Wolper, Pierre},
+  title     = {An Automata-Theoretic Approach to Automatic Program Verification},
+  booktitle = {Proceedings of the First Symposium on Logic in Computer Science},
+  publisher = {IEEE},
+  pages     = {332--344},
+  year      = {1986},
+  note      = {Проверка свойства сводится к пустоте пересечения автоматов ---
+               то, что делает SPIN},
+}
+
+@article{Clarke_Emerson_1981,
+  author  = {Clarke, Edmund M. and Emerson, E. Allen},
+  title   = {Design and Synthesis of Synchronization Skeletons Using
+             Branching-Time Temporal Logic},
+  journal = {Logic of Programs},
+  pages   = {52--71},
+  year    = {1981},
+  note    = {Первая работа о проверке моделей},
+}
+
+@article{Gardner_Life,
+  author  = {Gardner, Martin},
+  title   = {Mathematical Games: The fantastic combinations of John Conway's
+             new solitaire game «life»},
+  journal = {Scientific American},
+  volume  = {223},
+  number  = {4},
+  pages   = {120--123},
+  year    = {1970},
+  note    = {Первая публикация игры «Жизнь»},
+}
+
+@incollection{Langton_1986,
+  author    = {Langton, Christopher G.},
+  title     = {Studying Artificial Life with Cellular Automata},
+  booktitle = {Physica D: Nonlinear Phenomena},
+  volume    = {22},
+  pages     = {120--149},
+  year      = {1986},
+}
+
+/* --- лекция 10: границы модели -------------------------------------------- */
+
+@article{Chomsky_1956,
+  author  = {Chomsky, Noam},
+  title   = {Three Models for the Description of Language},
+  journal = {IRE Transactions on Information Theory},
+  volume  = {2},
+  number  = {3},
+  pages   = {113--124},
+  year    = {1956},
+  note    = {Иерархия грамматик и соответствующих им классов языков},
+}
+
+@article{Post_1936,
+  author  = {Post, Emil L.},
+  title   = {Finite Combinatory Processes --- Formulation 1},
+  journal = {The Journal of Symbolic Logic},
+  volume  = {1},
+  number  = {3},
+  pages   = {103--105},
+  year    = {1936},
+}
+
+@article{Church_1936,
+  author  = {Church, Alonzo},
+  title   = {An Unsolvable Problem of Elementary Number Theory},
+  journal = {American Journal of Mathematics},
+  volume  = {58},
+  number  = {2},
+  pages   = {345--363},
+  year    = {1936},
+}
+
+@inproceedings{Cook_1971,
+  author    = {Cook, Stephen A.},
+  title     = {The Complexity of Theorem-Proving Procedures},
+  booktitle = {Proceedings of the Third Annual ACM Symposium on Theory of Computing},
+  pages     = {151--158},
+  year      = {1971},
+  note      = {NP-полнота задачи выполнимости},
+}
+
+@incollection{Karp_1972,
+  author    = {Karp, Richard M.},
+  title     = {Reducibility Among Combinatorial Problems},
+  booktitle = {Complexity of Computer Computations},
+  publisher = {Plenum Press},
+  pages     = {85--103},
+  year      = {1972},
+}
+
+% --- приложение А: система управления версиями --------------------------------
+
+@book{Chacon_ProGit,
+  author    = {Chacon, Scott and Straub, Ben},
+  title     = {Pro Git},
+  edition   = {2},
+  publisher = {Apress},
+  year      = {2014},
+  isbn      = {978-1484200773},
+  url       = {https://git-scm.com/book/ru/v2},
+  note      = {распространяется по лицензии CC BY-NC-SA 3.0},
+}
+
+@misc{Git_Docs,
+  author       = {{Git}},
+  title        = {Git Reference Manual},
+  howpublished = {\url{https://git-scm.com/docs}},
+  note         = {документация системы управления версиями Git},
+}
+
+@misc{Torvalds_2005_Announce,
+  author       = {Torvalds, Linus},
+  title        = {Kernel SCM saga},
+  howpublished = {\url{https://lkml.org/lkml/2005/4/6/121}},
+  year         = {2005},
+  note         = {объявление о начале работы над собственной системой, 6 апреля 2005},
+}
+
+@misc{McVoy_2005,
+  author       = {McVoy, Larry},
+  title        = {BitKeeper: end of free use for open source projects},
+  howpublished = {\url{https://www.bitkeeper.org/}},
+  year         = {2005},
+  note         = {прекращение бесплатных лицензий BitKeeper, апрель 2005},
+}
+
+@misc{Git_Hamano_2005,
+  author       = {Hamano, Junio C.},
+  title        = {Git v1.0.0 release},
+  howpublished = {\url{https://git-scm.com/downloads}},
+  year         = {2005},
+  note         = {первый выпуск 1.0, 21 декабря 2005},
+}

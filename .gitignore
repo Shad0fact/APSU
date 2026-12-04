@@ -1,0 +1,21 @@
+yes.txt
+
+# сборка
+build/
+build-*/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+.cache/
+
+.DS_Store
+.idea/
+
+# презентация курса и задание дизайнеру: собираются отдельно, в репозиторий
+# не кладутся (файл на 9 МБ и его исходники живут вне git)
+apsu-course.pptx
+PRESENTATION.md
+PLAN45.md
+LECTURE.md
+lectures/.figtmp/
