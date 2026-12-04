@@ -33,6 +33,7 @@ endif ()
 
 if (STATECRAFT_BUILD_PRACTICE)
     add_subdirectory(practices)
+    add_subdirectory(LABS/lab1)
 endif ()
 
 if (STATECRAFT_BUILD_LECTURES)
