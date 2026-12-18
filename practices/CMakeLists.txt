@@ -115,6 +115,7 @@ add_subdirectory(06-lexical-analyze)
 add_subdirectory(07-simple-program)
 add_subdirectory(07-fsm-insert-element)
 add_subdirectory(07-three-ways)
+add_subdirectory(07-robot-trajectory)
 add_subdirectory(08-fsm-control-pneumo)
 add_subdirectory(08-bulk-loading)
 # У моделей Promela своей сборки нет: их проверяет внешний инструмент (SPIN),
