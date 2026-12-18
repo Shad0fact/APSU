@@ -47,6 +47,10 @@ static enum RobotState moving_event(struct Robot *robot, enum RobotEvent event) 
         robot_stop(robot);
         return ROBOT_STOPPING;
     }
+    if (event == ROBOT_PAUSE) {
+        robot_stop(robot);
+        return ROBOT_PAUSED;
+    }
     if (event == ROBOT_TIMEOUT || event == ROBOT_DRIVE_FAULT) {
         return fault_transition(robot);
     }
@@ -84,11 +88,21 @@ static enum RobotState fault_event(struct Robot *robot, enum RobotEvent event) {
     return ROBOT_FAULT;
 }
 
+static enum RobotState paused_event(struct Robot *robot, enum RobotEvent event) {
+    if (event == ROBOT_RESUME && robot->io.stopped(robot->io.context)) {
+        return ROBOT_SELECTING;
+    }
+    if (event == ROBOT_TIMEOUT || event == ROBOT_DRIVE_FAULT) {
+        return fault_transition(robot);
+    }
+    return ROBOT_PAUSED;
+}
+
 static const struct RobotStateObject states[ROBOT_STATE_COUNT] = {
         {ROBOT_IDLE, idle_event},           {ROBOT_CHECKING, checking_event},
         {ROBOT_SELECTING, selecting_event}, {ROBOT_MOVING, moving_event},
         {ROBOT_STOPPING, stopping_event},   {ROBOT_DONE, done_event},
-        {ROBOT_FAULT, fault_event},
+        {ROBOT_FAULT, fault_event},         {ROBOT_PAUSED, paused_event},
 };
 
 enum RobotState robot_state_pattern(struct Robot *robot, enum RobotEvent event) {

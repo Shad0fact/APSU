@@ -18,6 +18,8 @@ enum Fixture {
     DONE,
     FAULT_STOPPED,
     FAULT_MOVING,
+    PAUSE_BRAKING,
+    PAUSE_STOPPED,
     FIXTURE_COUNT
 };
 
@@ -41,9 +43,9 @@ struct TestCase {
 static const struct RobotPoint route[] = {{2, 0}, {2, 2}};
 static const RobotHandler implementations[] = {robot_switch, robot_table, robot_state_pattern};
 static const enum RobotState initial_states[FIXTURE_COUNT] = {
-        ROBOT_IDLE,      ROBOT_CHECKING, ROBOT_CHECKING, ROBOT_CHECKING,
-        ROBOT_SELECTING, ROBOT_MOVING,   ROBOT_STOPPING, ROBOT_STOPPING,
-        ROBOT_DONE,      ROBOT_FAULT,    ROBOT_FAULT,
+        ROBOT_IDLE,   ROBOT_CHECKING, ROBOT_CHECKING, ROBOT_CHECKING, ROBOT_SELECTING,
+        ROBOT_MOVING, ROBOT_STOPPING, ROBOT_STOPPING, ROBOT_DONE,     ROBOT_FAULT,
+        ROBOT_FAULT,  ROBOT_PAUSED,   ROBOT_PAUSED,
 };
 
 /* Pairs omitted here must leave the state, waypoint and command stream intact. */
@@ -68,6 +70,12 @@ static const struct TestCase expected[] = {
         {STOP_LAST, ROBOT_TIMEOUT, ROBOT_FAULT, ROBOT_STOP, ROBOT_SIGNAL_FAULT, 0},
         {DONE, ROBOT_RESET, ROBOT_IDLE, ROBOT_CLEAR_SIGNAL, ROBOT_NO_COMMAND, 0},
         {FAULT_STOPPED, ROBOT_RESET, ROBOT_IDLE, ROBOT_CLEAR_SIGNAL, ROBOT_NO_COMMAND, 0},
+        {MOVE, ROBOT_PAUSE, ROBOT_PAUSED, ROBOT_STOP, ROBOT_NO_COMMAND, 0},
+        {PAUSE_BRAKING, ROBOT_DRIVE_FAULT, ROBOT_FAULT, ROBOT_STOP, ROBOT_SIGNAL_FAULT, 0},
+        {PAUSE_BRAKING, ROBOT_TIMEOUT, ROBOT_FAULT, ROBOT_STOP, ROBOT_SIGNAL_FAULT, 0},
+        {PAUSE_STOPPED, ROBOT_DRIVE_FAULT, ROBOT_FAULT, ROBOT_STOP, ROBOT_SIGNAL_FAULT, 0},
+        {PAUSE_STOPPED, ROBOT_TIMEOUT, ROBOT_FAULT, ROBOT_STOP, ROBOT_SIGNAL_FAULT, 0},
+        {PAUSE_STOPPED, ROBOT_RESUME, ROBOT_SELECTING, ROBOT_NO_COMMAND, ROBOT_NO_COMMAND, 0},
 };
 
 static int ready(void *context) {
@@ -110,6 +118,10 @@ static void reach_fixture(struct Robot *robot, enum Fixture fixture) {
         robot_step(robot, ROBOT_DRIVE_FAULT);
         return;
     }
+    if (fixture == PAUSE_BRAKING || fixture == PAUSE_STOPPED) {
+        robot_step(robot, ROBOT_PAUSE);
+        return;
+    }
     robot_step(robot, ROBOT_ARRIVED);
     if (fixture == DONE) {
         robot_step(robot, ROBOT_STOPPED);
@@ -147,7 +159,7 @@ static int verify_pair(RobotHandler handler, enum Fixture fixture, enum RobotEve
     }
     io.context = &output;
     output.ready = fixture != CHECK_NOT_READY;
-    output.stopped = fixture != FAULT_MOVING;
+    output.stopped = fixture != FAULT_MOVING && fixture != PAUSE_BRAKING;
     robot_init(&robot, route, route_count, io, handler);
     reach_fixture(&robot, fixture);
     if (robot.state != initial_states[fixture]) {

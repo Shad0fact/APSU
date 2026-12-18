@@ -97,6 +97,25 @@ static const struct Scenario scenarios[] = {
          {2, 0},
          ROBOT_SIGNAL_FAULT,
          1},
+        {"pause",
+         "s........pc..c.........",
+         PLANT_HEALTHY,
+         3,
+         ROBOT_DONE,
+         2,
+         {4, 2},
+         ROBOT_SIGNAL_DONE,
+         4},
+        {"fault-paused", "s...pf", PLANT_HEALTHY, 3, ROBOT_FAULT, 0, {1, 0}, ROBOT_SIGNAL_FAULT, 1},
+        {"timeout-paused",
+         "s...p........",
+         PLANT_STUCK_STOP,
+         3,
+         ROBOT_FAULT,
+         0,
+         {1, 0},
+         ROBOT_SIGNAL_FAULT,
+         1},
 };
 
 /* Behavioural edges, including each guard outcome that affects a transition.
@@ -118,6 +137,11 @@ static const struct Edge expected_edges[] = {
         {ROBOT_DONE, ROBOT_RESET, ROBOT_IDLE},
         {ROBOT_FAULT, ROBOT_RESET, ROBOT_FAULT},
         {ROBOT_FAULT, ROBOT_RESET, ROBOT_IDLE},
+        {ROBOT_MOVING, ROBOT_PAUSE, ROBOT_PAUSED},
+        {ROBOT_PAUSED, ROBOT_RESUME, ROBOT_PAUSED},
+        {ROBOT_PAUSED, ROBOT_RESUME, ROBOT_SELECTING},
+        {ROBOT_PAUSED, ROBOT_DRIVE_FAULT, ROBOT_FAULT},
+        {ROBOT_PAUSED, ROBOT_TIMEOUT, ROBOT_FAULT},
 };
 
 struct Coverage {
@@ -128,10 +152,10 @@ struct Coverage {
 
 static const RobotHandler implementations[] = {robot_switch, robot_table, robot_state_pattern};
 static const char *const state_names[] = {
-        "idle", "checking", "selecting", "moving", "stopping", "done", "fault",
+        "idle", "checking", "selecting", "moving", "stopping", "done", "fault", "paused",
 };
 static const char *const event_names[] = {
-        "start", "tick", "arrived", "stopped", "timeout", "drive_fault", "reset",
+        "start", "tick", "arrived", "stopped", "timeout", "drive_fault", "reset", "pause", "resume",
 };
 static const char *const command_names[] = {
         "-", "move_to", "stop", "done_signal", "fault_signal", "clear_signal",
@@ -237,6 +261,12 @@ static enum RobotEvent next_event(struct Plant *plant, char step) {
     }
     if (step == 'r') {
         return ROBOT_RESET;
+    }
+    if (step == 'p') {
+        return ROBOT_PAUSE;
+    }
+    if (step == 'c') {
+        return ROBOT_RESUME;
     }
     if (step == 'f') {
         plant->drive_fault = 1;

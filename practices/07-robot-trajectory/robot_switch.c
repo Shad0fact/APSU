@@ -46,6 +46,9 @@ enum RobotState robot_switch(struct Robot *robot, enum RobotEvent event) {
         case ROBOT_ARRIVED:
             robot_stop(robot);
             return ROBOT_STOPPING;
+        case ROBOT_PAUSE:
+            robot_stop(robot);
+            return ROBOT_PAUSED;
         case ROBOT_TIMEOUT:
         case ROBOT_DRIVE_FAULT:
             robot_trip(robot);
@@ -91,6 +94,22 @@ enum RobotState robot_switch(struct Robot *robot, enum RobotEvent event) {
                 return ROBOT_IDLE;
             }
             break;
+        default:
+            break;
+        }
+        break;
+
+    case ROBOT_PAUSED:
+        switch (event) {
+        case ROBOT_RESUME:
+            if (robot->io.stopped(robot->io.context)) {
+                return ROBOT_SELECTING;
+            }
+            break;
+        case ROBOT_TIMEOUT:
+        case ROBOT_DRIVE_FAULT:
+            robot_trip(robot);
+            return ROBOT_FAULT;
         default:
             break;
         }

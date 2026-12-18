@@ -13,6 +13,7 @@ enum RobotState {
     ROBOT_STOPPING,
     ROBOT_DONE,
     ROBOT_FAULT,
+    ROBOT_PAUSED,
     ROBOT_STATE_COUNT
 };
 
@@ -24,6 +25,8 @@ enum RobotEvent {
     ROBOT_TIMEOUT,
     ROBOT_DRIVE_FAULT,
     ROBOT_RESET,
+    ROBOT_PAUSE,
+    ROBOT_RESUME,
     ROBOT_EVENT_COUNT
 };
 

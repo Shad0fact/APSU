@@ -50,15 +50,25 @@ static enum RobotState reset_fault(struct Robot *robot) {
     return ROBOT_FAULT;
 }
 
+static enum RobotState pause_motion(struct Robot *robot) {
+    robot_stop(robot);
+    return ROBOT_PAUSED;
+}
+
+static enum RobotState resume_motion(struct Robot *robot) {
+    return robot->io.stopped(robot->io.context) ? ROBOT_SELECTING : ROBOT_PAUSED;
+}
+
 static const Transition transitions[ROBOT_STATE_COUNT][ROBOT_EVENT_COUNT] = {
-        /* Start       Tick           Arrived        Stopped        Timeout  Fault  Reset */
-        {start_route, NULL, NULL, NULL, NULL, NULL, NULL},
-        {NULL, check_ready, NULL, NULL, NULL, trip, NULL},
-        {NULL, move_to_point, NULL, NULL, NULL, trip, NULL},
-        {NULL, NULL, stop_at_point, NULL, trip, trip, NULL},
-        {NULL, NULL, NULL, advance_route, trip, trip, NULL},
-        {NULL, NULL, NULL, NULL, NULL, NULL, clear_signal},
-        {NULL, NULL, NULL, NULL, NULL, NULL, reset_fault},
+        /* Start, Tick, Arrived, Stopped, Timeout, Fault, Reset, Pause, Resume */
+        {start_route, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+        {NULL, check_ready, NULL, NULL, NULL, trip, NULL, NULL, NULL},
+        {NULL, move_to_point, NULL, NULL, NULL, trip, NULL, NULL, NULL},
+        {NULL, NULL, stop_at_point, NULL, trip, trip, NULL, pause_motion, NULL},
+        {NULL, NULL, NULL, advance_route, trip, trip, NULL, NULL, NULL},
+        {NULL, NULL, NULL, NULL, NULL, NULL, clear_signal, NULL, NULL},
+        {NULL, NULL, NULL, NULL, NULL, NULL, reset_fault, NULL, NULL},
+        {NULL, NULL, NULL, NULL, trip, trip, NULL, NULL, resume_motion},
 };
 
 enum RobotState robot_table(struct Robot *robot, enum RobotEvent event) {
